@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import qrcode from "qrcode-generator";
-import SectionDivider from "./SectionDivider.jsx";
 
 // Адрес сервиса попадает в QR-код и в кнопку «Поделиться».
 // Зашит намеренно, а не берётся из window.location.origin: с localhost человек
@@ -628,7 +627,6 @@ export default function App() {
               ))}
             </div>
           </div>
-          <SectionDivider variant="to-contacts" fill="var(--section-contacts)" />
         </section>
 
         <section id="subscribe" className="block contacts band band-contacts">

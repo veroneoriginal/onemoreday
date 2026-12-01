@@ -1015,6 +1015,7 @@ html {
 .contacts {
   position: relative;
   overflow: hidden;
+  padding-top: 48px;
 }
 
 .contacts > .inner {
@@ -1259,15 +1260,6 @@ html {
 .band-courses::before,
 .band-contacts::before {
   background: none;
-}
-
-.section-divider {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: clamp(72px, 8vw, 108px);
-  margin: 0 0 -1px;
 }
 
 .section-rule {
