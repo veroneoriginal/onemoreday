@@ -39,12 +39,12 @@
   --content-max-width: 1280px;
   --sidebar-width: 280px;
 
-  /* Фоны секций. Волна красится тем же токеном, что и следующая секция. */
+  /* Фон всех экранов — цвет первого. Волна красится тем же токеном. */
   --section-intro: #fbf0e7;
-  --section-what: var(--color-linen);
-  --section-support: var(--color-bg);
-  --section-courses: var(--color-bg);
-  --section-contacts: color-mix(in srgb, var(--color-linen) 34%, var(--color-bg));
+  --section-what: var(--section-intro);
+  --section-support: var(--section-intro);
+  --section-courses: var(--section-intro);
+  --section-contacts: var(--section-intro);
 
   --wash-sand: color-mix(in srgb, var(--color-sand) 62%, transparent);
   --wash-linen: color-mix(in srgb, var(--color-linen) 70%, transparent);
@@ -62,7 +62,7 @@ body {
   font-weight: 400;
   line-height: 1.65;
   color: var(--color-text);
-  background: var(--color-bg);
+  background: var(--section-intro);
 }
 
 h1,
@@ -271,18 +271,40 @@ html {
   padding-left: 3em;
 }
 
-/* У шаблона снизу отступ меньше, чем сверху, и блок поддержки визуально садится вниз. */
+/* У поддержки сверху столько же, сколько от карточек до линии снизу.
+   У курсов сверху столько же. */
 #support > .inner {
+  padding-top: 5em;
   padding-bottom: 5em;
 }
 
+#courses > .inner {
+  padding-top: 5em;
+}
+
+/* Ширина секции без бокового меню. От неё зависит композиция курсов. */
+#courses {
+  container-name: courses;
+  container-type: inline-size;
+}
+
 @media screen and (max-width: 1680px) {
+  #support > .inner,
+  #courses > .inner {
+    padding-top: 4em;
+  }
+
   #support > .inner {
     padding-bottom: 4em;
   }
 }
 
 @media screen and (max-width: 736px) {
+  #support > .inner,
+  #courses > .inner {
+    padding-top: 3em;
+  }
+
   #support > .inner {
     padding-bottom: 3em;
   }
@@ -481,7 +503,7 @@ html {
 
 #intro > .inner {
   width: 100%;
-  padding: 120px 64px 48px;
+  padding: 180px 64px 120px;
 }
 
 #intro .hero {
@@ -626,7 +648,7 @@ html {
   }
 
   #intro > .inner {
-    padding: 64px 24px 32px;
+    padding: 96px 24px 80px;
   }
 
   #intro .hero {
@@ -660,14 +682,6 @@ html {
   .course,
   .contacts-row {
     grid-template-columns: 1fr;
-  }
-
-  .work-item,
-  .work-item:nth-child(odd),
-  .work-item:nth-child(even) {
-    padding-left: 0;
-    padding-right: 0;
-    border-right: 0;
   }
 
   .contacts-row h2 {
@@ -726,29 +740,20 @@ html {
 .work-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
+/* Рамка как у кнопок: обводка без заливки, углы скруглены. */
 .work-item {
   display: grid;
   grid-template-columns: 72px 1fr;
   gap: 8px 18px;
   align-items: start;
   margin: 0;
-  padding: 28px 36px 28px 0;
-  border-top: 1px solid var(--color-border);
-}
-
-.work-item:nth-child(odd) {
-  border-right: 1px solid var(--color-border);
-}
-
-.work-item:nth-child(n + 3) {
-  border-bottom: 1px solid var(--color-border);
-}
-
-.work-item:nth-child(even) {
-  padding-left: 36px;
-  padding-right: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--color-accent);
+  border-radius: 24px;
+  background: transparent;
 }
 
 .work-icon {
@@ -962,7 +967,7 @@ html {
   gap: 28px;
   align-items: start;
   margin: 0;
-  padding: 28px 0;
+  padding: 35px 0;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -1005,6 +1010,7 @@ html {
   color: var(--color-accent-text);
   border-bottom-color: var(--color-accent);
 }
+
 
 .contacts {
   position: relative;
@@ -1100,22 +1106,6 @@ html {
     grid-template-columns: 1fr;
   }
 
-  .work-item,
-  .work-item:nth-child(odd),
-  .work-item:nth-child(even) {
-    padding-left: 0;
-    padding-right: 0;
-    border-right: 0;
-  }
-
-  .work-item:nth-child(n + 3) {
-    border-bottom: 0;
-  }
-
-  .work-item:last-child {
-    border-bottom: 1px solid var(--color-border);
-  }
-
   .contacts-row h2 {
     border-right: 0;
     padding-right: 0;
@@ -1127,6 +1117,111 @@ html {
 
   .contacts-leaves {
     display: none;
+  }
+}
+
+/* Курсы: ширина секции без меню. До 768 — мобильный список, 768–1100 — тот же список в строку. */
+@container courses (max-width: 767px) {
+  .course {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container courses (min-width: 768px) and (max-width: 1099px) {
+  .course {
+    display: grid;
+    grid-template-columns: 148px 1fr;
+  }
+}
+
+/* От 1100 — карточки от левого края, как остальные секции. До 1500 две в ряд. */
+@container courses (min-width: 1100px) {
+  #courses > .inner {
+    max-width: none;
+  }
+
+  .course-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .course {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 28px;
+    border: 1px solid var(--color-accent);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--color-sand) 55%, var(--section-courses));
+  }
+
+  .course > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .course img {
+    align-self: flex-start;
+    width: auto;
+    height: auto;
+    max-width: 112px;
+    max-height: 112px;
+    margin-bottom: 16px;
+    object-fit: contain;
+  }
+
+  .course a.more {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  .course:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* От 1500 — шесть колонок: полные ряды по три, хвост из двух делит строку пополам, хвост из одной берёт строку целиком. */
+@container courses (min-width: 1500px) {
+  .course-list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .course {
+    grid-column: span 2;
+  }
+
+  .course:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
+  .course:last-child:nth-child(3n + 1) {
+    grid-column: span 6;
+  }
+
+  .course:last-child:nth-child(3n + 2),
+  .course:nth-last-child(2):nth-child(3n + 1) {
+    grid-column: span 3;
+  }
+}
+
+/* Широкий экран: все карточки в один ряд на всю ширину колонки, без центрирования. */
+@container courses (min-width: 1800px) {
+  .course-list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .course,
+  .course:last-child:nth-child(odd),
+  .course:last-child:nth-child(3n + 1),
+  .course:last-child:nth-child(3n + 2),
+  .course:nth-last-child(2):nth-child(3n + 1) {
+    grid-column: auto;
   }
 }
 
@@ -1159,30 +1254,11 @@ html {
   pointer-events: none;
 }
 
-.band-intro::before {
-  background: none;
-}
-
-.band-support::before {
-  background:
-    radial-gradient(ellipse 52% 64% at 94% 10%, var(--wash-sage) 0%, transparent 72%),
-    linear-gradient(200deg, transparent 28%, color-mix(in srgb, var(--color-sand) 24%, transparent) 100%);
-}
-
-.band-courses::before {
-  top: 36px;
-  background:
-    radial-gradient(ellipse 50% 32% at 100% 0%, var(--wash-linen) 0%, transparent 72%),
-    linear-gradient(165deg, transparent 36%, color-mix(in srgb, var(--color-sand) 26%, transparent) 100%);
-}
-
+.band-intro::before,
+.band-support::before,
+.band-courses::before,
 .band-contacts::before {
-  top: 12px;
-  bottom: 0;
-  left: 46%;
-  background:
-    radial-gradient(ellipse 70% 140% at 100% 70%, var(--wash-sage) 0%, transparent 72%),
-    linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-linen) 36%, transparent) 100%);
+  background: none;
 }
 
 .section-divider {
@@ -1192,11 +1268,6 @@ html {
   width: 100%;
   height: clamp(72px, 8vw, 108px);
   margin: 0 0 -1px;
-}
-
-.section-divider-to-what {
-  height: clamp(120px, 14vw, 180px);
-  transform: scaleX(-1);
 }
 
 .section-rule {

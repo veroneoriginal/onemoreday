@@ -187,6 +187,21 @@ function DateCells({ digits, readOnly, cellRefs, onInput, onKeyDown, onPaste }) 
   );
 }
 
+function CourseItem({ course }) {
+  return (
+    <article className="course">
+      <img src={course.image} alt="" />
+      <div>
+        <h3>{course.title}</h3>
+        <p>{course.text}</p>
+        <a className="more" href={course.href} target="_blank" rel="noreferrer">
+          Подробнее →
+        </a>
+      </div>
+    </article>
+  );
+}
+
 export default function App() {
   const [digits, setDigits] = useState(EMPTY_DIGITS);
   const [screen, setScreen] = useState("welcome");
@@ -455,7 +470,6 @@ export default function App() {
               </div>
             </div>
           </div>
-          <SectionDivider variant="to-what" fill="var(--section-what)" />
         </section>
 
         <section id="what" className="block band band-what">
@@ -480,10 +494,10 @@ export default function App() {
               ))}
             </div>
           </div>
-          <SectionDivider variant="to-support" fill="var(--section-support)" />
         </section>
 
         <section id="support" className="block band band-support">
+          <div className="section-rule" aria-hidden="true" />
           <div className="inner">
             {screen === "welcome" && (
               <>
@@ -610,16 +624,7 @@ export default function App() {
             </p>
             <div className="course-list">
               {COURSES.map((course) => (
-                <article className="course" key={course.href}>
-                  <img src={course.image} alt="" />
-                  <div>
-                    <h3>{course.title}</h3>
-                    <p>{course.text}</p>
-                    <a className="more" href={course.href} target="_blank" rel="noreferrer">
-                      Подробнее →
-                    </a>
-                  </div>
-                </article>
+                <CourseItem course={course} key={course.href} />
               ))}
             </div>
           </div>
